@@ -40,6 +40,7 @@ import MainFooter from '@/components/Footer';
 import InfoSections from '~/components/PPDB/InfoSections.vue';
 import RegisterPpdb from '~/components/PPDB/RegisterPpdb.vue';
 import Counter from '~/components/PPDB/Counter.vue';
+import GeneratePdf from '~/components/PPDB/GeneratePdf.vue';
 
 const route = useRoute();
 const router = useRouter();

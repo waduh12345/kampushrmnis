@@ -302,6 +302,8 @@
 
 <script setup>
 import { ref } from 'vue';
+import { jsPDF } from 'jspdf';
+import headerletter from '@/assets/images/headerletter.png';
 
 const form = ref(null);
 const kip = ref('');
@@ -473,8 +475,189 @@ const submitForm = async () => {
 
     const { data } = await createData('/ppdb', formData, true);
     isLoading.value = false;
-    data && resetForm();
+    data && generateRegistrationFormPDF();
   }
+};
+
+const generateRegistrationFormPDF = () => {
+  // Create a new jsPDF instance with A4 size
+  const doc = new jsPDF({
+    orientation: 'portrait',
+    unit: 'mm',
+    format: 'a4',
+  });
+
+  const img = new Image();
+  img.src = headerletter;
+
+  img.onload = () => {
+    const imgWidth = 210;
+    const imgHeight = (img.height * imgWidth) / img.width;
+    doc.addImage(img, 'PNG', 0, 0, imgWidth, imgHeight);
+    let startingY = imgHeight - 20;
+    // Add date line
+    doc.setFontSize(12);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(0, 0, 0);
+    const today = new Date();
+    const dateString = `${today.getDate().toString().padStart(2, '0')}/${(
+      today.getMonth() + 1
+    )
+      .toString()
+      .padStart(2, '0')}/${today.getFullYear()}`;
+    const registrationNumber = 'No : 727272772727272'; // Example registration number
+
+    const regWidth = doc.getTextWidth(registrationNumber);
+
+    // Calculate positions
+    const margin = 10;
+    const availableWidth = 210 - 2 * margin; // A4 width - margins
+    const dateX = margin;
+    const regX = availableWidth - regWidth + margin;
+
+    // Add date and registration number
+    doc.setFontSize(12);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(0, 0, 0);
+    doc.text(`Tanggal: ${dateString}`, dateX, startingY + 30);
+    doc.text(registrationNumber, regX, startingY + 30);
+
+    startingY -= 10;
+    // Add sections
+    const sections = [
+      { title: 'INFORMASI PRIBADI', y: startingY + 50 },
+      { title: 'INFORMASI KONTAK', y: startingY + 100 },
+    ];
+
+    sections.forEach((section) => {
+      doc.setFontSize(14);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(255, 140, 0);
+      doc.text(section.title, 10, section.y);
+      doc.setDrawColor(255, 140, 0);
+      doc.line(10, section.y + 2, 200, section.y + 2);
+    });
+
+    const getProvince = provinces.value.find(
+      (province) => province.id === province_id.value
+    );
+    const getCity = cities.value.find((city) => city.id === city_id.value);
+    const getDistrict = districts.value.find(
+      (district) => district.id === district_id.value
+    );
+    const getSubdistrict = subdistricts.value.find(
+      (subdistrict) => subdistrict.id === subdistrict_id.value
+    );
+
+    // Add filled data
+    const fields = [
+      { label: 'Nama', value: name.value, x: 10, y: startingY + 60 },
+      {
+        label: 'Gender',
+        value: gender.value === 'L' ? 'Laki-laki' : 'Perempuan',
+        x: 10,
+        y: startingY + 70,
+      },
+      {
+        label: 'Agama',
+        value: religion.value,
+        x: 110,
+        y: startingY + 70,
+      },
+      {
+        label: 'Tanggal Lahir',
+        value: birth_date.value,
+        x: 10,
+        y: startingY + 80,
+      },
+      {
+        label: 'Tempat Lahir',
+        value: place_of_birth.value,
+        x: 110,
+        y: startingY + 80,
+      },
+      {
+        label: 'Nama Ayah',
+        value: nama_ayah.value,
+        x: 10,
+        y: startingY + 90,
+      },
+      {
+        label: 'Nama Ibu',
+        value: nama_ibu.value,
+        x: 110,
+        y: startingY + 90,
+      },
+      { label: 'Alamat', value: address.value, x: 10, y: startingY + 110 },
+
+      {
+        label: 'Provinsi',
+        value: getProvince ? getProvince.text : '-',
+        x: 10,
+        y: startingY + 120,
+      },
+      {
+        label: 'Kota/Kabupaten',
+        value: getCity ? getCity.text : '-',
+        x: 110,
+        y: startingY + 120,
+      },
+      {
+        label: 'Kecamatan',
+        value: getDistrict ? getDistrict.text : '-',
+        x: 10,
+        y: startingY + 130,
+      },
+      {
+        label: 'Desa/Kelurahan',
+        value: getSubdistrict ? getSubdistrict.text : '-',
+        x: 110,
+        y: startingY + 130,
+      },
+      { label: 'Kode Pos', value: post_code.value, x: 10, y: startingY + 140 },
+      {
+        label: 'Email',
+        value: email.value || '-',
+        x: 110,
+        y: startingY + 140,
+      },
+      {
+        label: 'Telepon 1',
+        value: phone_1.value || '-',
+        x: 10,
+        y: startingY + 150,
+      },
+      {
+        label: 'Telepon 2',
+        value: phone_2.value || '-',
+        x: 110,
+        y: startingY + 150,
+      },
+      // {
+      //   label: 'Service Name',
+      //   value: 'Service Example',
+      //   x: 10,
+      //   y: startingY + 160,
+      // },
+      // { label: 'Payment Detail', value: 'Cash', x: 10, y: startingY + 170 },
+      // { label: 'Comments', value: 'No comments', x: 10, y: startingY + 180 },
+    ];
+
+    doc.setFontSize(12);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(0, 0, 0);
+
+    fields.forEach((field) => {
+      doc.text(`${field.label}: ${field.value}`, field.x, field.y);
+    });
+
+    doc.save(`Registrasi PPDB - ${name.value}.pdf`);
+    resetForm();
+  };
+
+  img.onerror = () => {
+    console.error('Failed to load image.');
+  };
 };
 
 const resetForm = () => {
