@@ -15,6 +15,7 @@
               <InfoSections :selectedContent="selectedContent" />
             </template>
             <template v-else>
+              <Counter />
               <RegisterPpdb />
             </template>
           </v-col>
@@ -38,6 +39,7 @@ import Sidebar from '@/components/PPDB/Sidebar';
 import MainFooter from '@/components/Footer';
 import InfoSections from '~/components/PPDB/InfoSections.vue';
 import RegisterPpdb from '~/components/PPDB/RegisterPpdb.vue';
+import Counter from '~/components/PPDB/Counter.vue';
 
 const route = useRoute();
 const router = useRouter();

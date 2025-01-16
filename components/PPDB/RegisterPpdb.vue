@@ -332,7 +332,7 @@ const nik_ayah = ref('');
 const nik_ibu = ref('');
 const no_kk = ref('');
 const asal_sekolah = ref('');
-const tripay_method = ref(null);
+const tripay_method = ref('BRIVA');
 const nisn = ref('');
 
 const requiredRules = [(v) => !!v || 'This field is required'];
