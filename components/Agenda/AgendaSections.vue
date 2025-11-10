@@ -156,7 +156,7 @@ const props = defineProps({
   },
   defaultTitle: {
     type: String,
-    default: 'Berita MA Miftahul Ulum Bettet Pamekasan',
+    default: 'Berita KAMPUS HARMONIS CIANJUR ',
   },
   href: {
     type: String,

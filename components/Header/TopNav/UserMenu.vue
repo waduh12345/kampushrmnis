@@ -2,17 +2,20 @@
   <nav class="user-menu">
     <v-btn
       v-if="isDesktop"
-      href="/ppdb"
+      href="/pmb"
       color="primary"
       variant="flat"
     >
-      PPDB
+      PMB
     </v-btn>
-    <v-spacer
+    <v-btn
       v-if="isDesktop"
-      class="vertical-divider"
-    />
-    <setting-menu v-if="loaded" />
+      href="https://siakad.stiabayuangga.com/login"
+      color="primary"
+      variant="flat"
+    >
+      Login
+    </v-btn>
   </nav>
 </template>
 

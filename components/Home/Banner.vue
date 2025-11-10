@@ -38,7 +38,7 @@ import imgAPI from '@/assets/images/imgAPI';
 const props = defineProps({
   title: {
     type: String,
-    default: () => 'MA Miftahul Ulum Bettet Pamekasan',
+    default: () => 'KAMPUS HARMONIS CIANJUR ',
   },
   desc: {
     type: String,

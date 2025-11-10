@@ -19,7 +19,7 @@
   <v-divider />
   <v-list dense>
     <v-list-item
-      v-for="(item, index) in ['PPDB']"
+      v-for="(item, index) in ['PMB']"
       :key="index"
       :href="'/' + item"
       :class="{

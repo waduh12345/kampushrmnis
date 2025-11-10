@@ -1,15 +1,15 @@
 const brand = {
   education: {
-    name: 'MA Miftahul Ulum',
-    desc: 'MA Miftahul Ulum | Selamat Datang Di Official Web MA Miftahul Ulum Bettet Pamekasan',
+    name: 'KAMPUS HARMONIS',
+    desc: 'KAMPUS HARMONIS CIANJUR | Selamat Datang Di Official KAMPUS HARMONIS CIANJUR',
     descSecondary:
-      ' | Selamat Datang Di Official Web MA Miftahul Ulum Bettet Pamekasan',
+      ' | Selamat Datang Di Official Web Kampus KAMPUS HARMONIS CIANJUR',
     prefix: 'naditechno',
-    footerText: `Naditechno ${new Date().getFullYear()}`,
-    logoText: 'SiAkad Sekolah',
-    projectName: 'SiAkad Sekolah',
-    url: 'https://naditechno.com/',
-    img: '/images/ma-mub-logo.png',
+    footerText: `KAMPUS HARMONIS CIANJUR - Inovasi Digital Purwokerto ${new Date().getFullYear()}`,
+    logoText: 'SIAKAD Kampus',
+    projectName: 'SIAKAD Kampus',
+    url: 'https://kampusharmonis.com/',
+    img: '/images/logo.png',
   },
 };
 

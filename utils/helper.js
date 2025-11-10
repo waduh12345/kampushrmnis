@@ -36,7 +36,8 @@ export const kebabToNormalText = (kebabString) => {
 export const getFileUrl = (fileName) => {
   const config = useRuntimeConfig();
 
-  return `${config.public.apiBaseURL}/assets/public/${fileName}`;
+  // return `${config.public.apiBaseURL}/assets/public/${fileName}`;
+  return `${config.public.apiBaseURL}/media/${fileName}`;
 };
 
 export const formatFullDate = (date) => {

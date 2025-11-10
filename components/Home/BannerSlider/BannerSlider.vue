@@ -10,9 +10,7 @@
           <v-row align="center">
             <v-col md="12" lg="6" cols="12" class="px-6 d-flex align-center">
               <div class="text">
-                <h4 class="use-text-title">
-                  Berita MA Miftahul Ulum Bettet Pamekasan
-                </h4>
+                <h4 class="use-text-title">Berita KAMPUS HARMONIS CIANJUR</h4>
                 <h5 class="use-text-subtitle">
                   Prestasi Tiada Henti, Cerdas Islami dan Berkelas Dunia
                 </h5>

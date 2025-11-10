@@ -19,21 +19,6 @@
             :youtube-id="dataDashboard.home_link_youtube"
           />
         </section>
-        <section
-          id="testimonials"
-          class="space-top"
-          v-if="alumniList.length >= 3"
-        >
-          <v-container>
-            <Title
-              head="Alumni"
-              desc="ini adalah sebagian alumni dari sekolah kami"
-              align="center"
-              color="primary"
-            />
-            <TeamGrid :list="alumniList" />
-          </v-container>
-        </section>
         <section id="achivement" class="space-top">
           <achivement-card :list="prestasiList" />
         </section>
@@ -75,7 +60,6 @@ useHead({
 const { fetchData } = useApi();
 
 const articleList = ref([]);
-const alumniList = ref([]);
 const prestasiList = ref([]);
 const dataDashboard = ref({});
 const featureData = computed(() => {
@@ -151,7 +135,6 @@ const getDashboard = async () => {
 onMounted(() => {
   getDashboard();
   getArticleList();
-  getAlumniList();
   getPrestasiList();
 });
 </script>
